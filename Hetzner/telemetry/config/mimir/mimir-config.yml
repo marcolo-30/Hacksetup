@@ -1,0 +1,106 @@
+# mimir-config.yml
+# Do not use this configuration in production.
+# It is for demonstration purposes only.
+
+multitenancy_enabled: false
+limits:
+  ingestion_rate: 5000000       # Maximum samples per second per tenant
+  ingestion_burst_size: 5000000 # Burst size for samples per second
+  # ha_cluster_label: cluster
+  max_label_names_per_series: 80
+  max_global_series_per_user: 0 ## 150000 default
+  max_global_series_per_metric: 0 ## 20000 default
+  max_fetched_chunks_per_query: 0 ## 2000000 default
+  creation_grace_period: 12h0m
+
+# Configure Mimir to use Minio as object storage backend.
+# common:
+  # storage:
+  #   backend: s3
+  #   s3:
+  #     # endpoint: s3.sky-flok.com
+  #     # access_key_id: SKYBUSHUFD5F5EVHMOSZDZ12WQ7MBC9K
+  #     # secret_access_key: bA6UjkHIREq8NsGf3OeNJMRFK91mVvNjdj95IhAYUAkaeVA3OnHt2r70nlrDf7ui
+  #     #### csl-yoda storage
+  #     # endpoint: 10.64.82.149:9000
+  #     # access_key_id: IXj8pOitHys8lpfD5BEW
+  #     # secret_access_key: HCqV6TnOu4If7VFpeNrTkTcfKjQNZzTRR2VCCzXR
+  #     #### local test
+  #     # endpoint: minio:9000
+  #     # access_key_id: 1lrirnmRmzq6IeTdytUU
+  #     # secret_access_key: XMnch551M2PWXghB1aPGMTfMP1P9kizfpTA192KA
+  #     insecure: false
+  #     bucket_name: mimir-test-123
+  #     list_objects_version: v2
+  #     bucket_lookup_type: path
+  #     dualstack_enabled: false
+  #     part_size: 5000000000
+
+blocks_storage:
+    storage_prefix: blocks
+    tsdb:
+      dir: /data/ingester
+    backend: filesystem
+    bucket_store:
+      sync_dir: /data/mimir/tsdb-sync
+    filesystem:
+      dir: /data/mimir/data/tsdb
+
+compactor:
+  compaction_interval: 5m
+  max_compaction_time: 15m
+  cleanup_interval: 5m
+  data_dir: /data/mimir/compactor
+  sharding_ring:
+    kvstore:
+      store: memberlist
+
+distributor:
+  ring:
+    instance_addr: mimir
+    kvstore:
+      store: memberlist
+
+ingester:
+  ring:
+    instance_addr: mimir
+    kvstore:
+      store: memberlist
+    replication_factor: 1
+
+ingester_client:
+  grpc_client_config:
+    max_recv_msg_size: 104857600
+    max_send_msg_size: 104857600
+
+ruler_storage:
+    backend: filesystem
+    filesystem:
+      dir: /data/mimir/rules
+
+server:
+  http_listen_port: 9009
+  log_level: info
+  grpc_server_max_recv_msg_size: 104857600
+  grpc_server_max_send_msg_size: 104857600
+  grpc_server_max_concurrent_streams: 20000
+
+
+frontend:
+  max_outstanding_per_tenant: 100
+
+store_gateway:
+  sharding_ring:
+    kvstore:
+      store: memberlist
+    replication_factor: 1
+
+querier:
+  max_concurrent: 40
+  max_samples: 500000000
+  timeout: 2m0s
+  lookback_delta: 3s
+
+
+usage_stats:
+  enabled: false

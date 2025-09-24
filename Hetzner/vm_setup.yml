@@ -1,0 +1,44 @@
+---
+- name: Baseline VM setup
+  hosts: all
+  become: true
+
+  vars:
+    # Change this to your desired password
+    mlsysops_password: "csl123"
+
+  tasks:
+    - name: Wait until apt/dpkg lock is released
+      shell: |
+        while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do
+          echo "Waiting for apt lock..."
+          sleep 10
+        done
+      changed_when: false
+
+    - name: Install NTP with retries
+      apt:
+        name: ntp
+        state: present
+        update_cache: yes
+      register: apt_result
+      retries: 10
+      delay: 15
+      until: apt_result is succeeded
+
+    - name: Enable and start NTP service
+      service:
+        name: ntp
+        state: started
+        enabled: true
+
+    - name: Ensure mlsysops user exists
+      user:
+        name: mlsysops
+        state: present
+        shell: /bin/bash
+
+    - name: Set password for mlsysops
+      user:
+        name: mlsysops
+        password: "{{ mlsysops_password | password_hash('sha512') }}"

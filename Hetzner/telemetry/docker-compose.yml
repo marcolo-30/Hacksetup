@@ -1,0 +1,85 @@
+version: '3.9'
+
+networks:
+  default:
+    name: mlsysops-telemetry
+    driver: bridge
+
+x-default-logging: &logging
+  driver: "json-file"
+  options:
+    max-size: "5m"
+    max-file: "2"
+
+services:
+# ********************
+  # Telemetry Components
+  # ********************
+
+  # Grafana init_prometheus:
+  init_grafana:
+    image: grafana/grafana:10.3.0
+    user: root
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        chown -R 472:0 /var/lib/grafana
+    volumes:
+      - ./data/grafana:/var/lib/grafana
+
+  grafana:
+    image: grafana/grafana:10.3.0
+    container_name: grafana
+    depends_on:
+      - init_grafana
+    environment:
+      # - GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=agenty-flowcharting-panel
+      - GF_INSTALL_PLUGINS=speakyourcode-button-panel,cloudspout-button-panel,dalvany-image-panel
+    volumes:
+      - ./config/grafana/grafana.ini:/etc/grafana/grafana.ini
+      - ./config/grafana/provisioning/:/etc/grafana/provisioning/
+      - ./data/grafana:/var/lib/grafana
+    ports:
+      - "${GRAFANA_SERVICE_PORT}:${GRAFANA_SERVICE_PORT}"
+    logging: *logging
+
+  # OpenTelemetry Collector
+  otelcol:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: otel-col
+    restart: unless-stopped
+    command: [ "--config=/etc/otelcol-config.yml" ]
+    volumes:
+      - ./config/otelcollector/otelcol-config.yml:/etc/otelcol-config.yml
+    ports:
+      - "4317:4317"          # OTLP over gRPC receiver
+      - "4318:4318"     # OTLP over HTTP receiver
+      - "9464:9464"          # Prometheus exporter
+      - "8888"          # metrics endpoint
+    # depends_on:
+    #   - jaeger
+    logging: *logging
+    
+  # Log database loki
+  loki:
+    image: grafana/loki:2.9.4
+    container_name: loki
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    logging: *logging
+
+  mimir:
+    image: grafana/mimir:2.14.2  # Use the appropriate Mimir version
+    container_name: mimir
+    volumes:
+      - ./config/mimir/mimir-config.yml:/etc/mimir/mimir-config.yml  # Mount Mimir configuration file
+      - /srv/mlsysops/mojito_telemetry:/data  # Mount data directory to persist data
+
+    command: -config.file=/etc/mimir/mimir-config.yml  # Point to the configuration file
+    ports:
+      - "9009:9009"  # HTTP 
+      - "9095:9095" # gRPC API
+      - "9109:9109"  # Prometheus-compatible remote write endpoint
+    logging: *logging

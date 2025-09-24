@@ -1,0 +1,49 @@
+
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+{
+  "manifestVersion": "2.0.0",
+  "signatureType": "community",
+  "signedByOrg": "dalvany",
+  "signedByOrgName": "dalvany",
+  "plugin": "dalvany-image-panel",
+  "version": "4.0.0",
+  "time": 1725877087802,
+  "keyId": "7e4d0c6a708866e7",
+  "files": {
+    "module.js": "6ad1c5a561c25a6c5bd839ccfcab81b14997f323dae04418bfaefbfaa1456115",
+    "LICENSE": "9c6251d731778db03cba79d3a61589507578baff49a4887f3473862afad0c2cb",
+    "module.js.map": "158e4b733241d9cdd32edbb5fc353d147341f3ab54d1a1fc8acb537d0d4bea53",
+    "img/screenshot07.png": "1399920e77e051c04b3bc078727b4e509fef524d602a12239396d066ec872a89",
+    "img/screenshot02.png": "92bbac30ad21fed50bab32459e51007f1b52c890892c566ad83143629f433b54",
+    "img/screenshot01.png": "39145a6543cd1beccb91d7502b8fab0e2d7c7ead3d1290535a79bddef5152a45",
+    "img/screenshot05.png": "127644f605cc925ed7c86de109fd7e0b0c9f82a601550cf6f30e6710e1c942da",
+    "img/screenshot03.png": "b04e4da219a7b91ba1d3c904a96321f4596c2fb5b9cce79d95a0033dcc9e9e3c",
+    "img/configuration_tooltip.png": "b21423785b549e137690164be8eeeb0b20db521f7f525b1ad819f3460db9caf5",
+    "img/screenshot06.png": "87a8116a7f75c0d03bc9680c3494eb195c76f66fde8b66f6ed44abde39276db4",
+    "img/configuration_underline.png": "f1712420b3b7ab330c9aca3bc3b43570a115e7a172757582337a3a9e2b21f243",
+    "img/logo.svg": "db811484b2b3e65df821e97a66e3520caaa4e9d62dbafb75348c7d70a2389a44",
+    "img/configuration_shared_crosshair.png": "41da44af9d891457ce30ee2dfd28e26effbae75cf080fe66445fbf6219f077dc",
+    "img/configuration_image.png": "1f8d4d9109d6ee07028ce8e0575eeed73621142fa0fc8fe5dc490f86e350ba68",
+    "img/configuration_overlay.png": "fc242be71dd524871ecc2cbc04cfffcd314e6e3fbda75b4a1737d68c956d4593",
+    "img/configuration_url.png": "73088f8b061d62a06351670ebb5410afd3dbd42012a97d646a9897669bbea739",
+    "img/configuration_link.png": "b997c6513c2e7e17f7bb815c01e3f4f026e1d0e92e61339835ae05588827ed80",
+    "img/screenshot04.png": "3c6013437a4c45605d6a0c02b5e0be97949aff82c091d3a357e692f8b3dc3aa9",
+    "img/configuration_slideshow.png": "31e6360145a3b67b751087385269637addbe54397d82b9e555b3d7325b478de9",
+    "CHANGELOG.md": "970d16e47d2bfcf259c8862f0af5077f3c66d7081f3ff7c3541cd581fab325cc",
+    "README.md": "46b6b94263edb75b6c1429067a3773d964798239acc76d2fc08a35a2c7ff0190",
+    "plugin.json": "c8144dcf6ce7d06c93e6253fd651e5d19bfb9220bf71d5f54914beb25ef2e642"
+  }
+}
+-----BEGIN PGP SIGNATURE-----
+Version: OpenPGP.js v4.10.11
+Comment: https://openpgpjs.org
+
+wrkEARMKAAYFAmbey2AAIQkQfk0ManCIZucWIQTzOyW2kQdOhGNlcPN+TQxq
+cIhm51hZAgkAGZOznjVYy05cDy9yxH7rGq4bcZxZEVLzzck/OTUJ72kZ5YGf
+cqjEs0wD47I6IEXUlLHB7mp9sdSkaYZ4Mv7ckdoCCQARahO0scR/M+mYNHqA
+XED19TSmRYaRf+jpC8NQL7KlY0d2o7cm/6n8SVJeLmdpcjvG+NUx2VMIQhOD
+SyNvNuNztA==
+=3wCL
+-----END PGP SIGNATURE-----
